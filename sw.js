@@ -1,10 +1,10 @@
 // Généré par scripts/sw-build.mjs
-const CACHE = 'readlab-74c9f2ea37fb';
+const CACHE = 'readlab-5ffe10101990';
 // Moteur OCR (≈5 Mo) : mis en cache à la première utilisation seulement, conservé entre les versions.
 const OCR_CACHE = 'readlab-ocr-2';
 // Transcription vocale (≈100 Mo) : idem, téléchargée à la première note vocale seulement.
 const ASR_CACHE = 'readlab-asr-1'; // à incrémenter à chaque changement de version du moteur
-const FILES = ["./","assets/Backup-CTAoy2sF.js","assets/Catchup-C0Fw2lnH.js","assets/Chapters-DphBju_7.js","assets/Devices-DSpqNE7P.js","assets/Feedback-Bso6YzwH.js","assets/Fiche-BjLihebV.js","assets/MyFiches-ChhaQkk5.js","assets/asr.worker-D4nCqDIY.js","assets/db-kw0CtvlL.js","assets/dexie-react-hooks-CQpQOcgg.js","assets/esm-q73noGxA.js","assets/fiche-repo-CTpqusXl.js","assets/index-CoMySJli.css","assets/index-u7j42gor.js","assets/jsx-runtime-BB9-612F.js","assets/rolldown-runtime-BCiCTKAo.js","assets/src-BmUdCsRu.js","assets/ui-BVUEq7gM.js","icon-180-v2.png","icon-512-v2.png","index.html","logo-64.png","manifest.webmanifest","splash-bg.webp","splash-logo.png"];
+const FILES = ["./","assets/Backup-vgWu1Yso.js","assets/Catchup-BSS1WISQ.js","assets/Chapters-D-5vAs31.js","assets/Devices-Bqc53qIj.js","assets/Feedback-2abFQiwu.js","assets/Fiche-toGC-_nO.js","assets/MyFiches-BQEMewD5.js","assets/asr.worker-D4nCqDIY.js","assets/db-kw0CtvlL.js","assets/dexie-react-hooks-CQpQOcgg.js","assets/esm-q73noGxA.js","assets/fiche-repo-CSGiR5Mk.js","assets/index-BhtEMGjK.js","assets/index-Bwqn9Tux.css","assets/jsx-runtime-BB9-612F.js","assets/rolldown-runtime-BCiCTKAo.js","assets/src-BmUdCsRu.js","assets/ui-BVUEq7gM.js","icon-180-v2.png","icon-512-v2.png","index.html","logo-64.png","manifest.webmanifest","splash-bg.webp","splash-logo.png"];
 // Chaque version note sa date d'installation dans son cache (« __installe »).
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE)
   .then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))).then(() => c.put('__installe', new Response(String(Date.now())))))
