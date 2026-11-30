@@ -11,6 +11,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="READLAB">
   <meta name="theme-color" content="#05130d">
+  <!-- l'app est toujours sombre : avant même que la page soit peinte, iOS utilise un fond sombre (sinon un flash blanc en mode clair) -->
+  <meta name="color-scheme" content="dark">
   <!-- Image de démarrage iOS : le fond « soie » de l'app (scripts/fond-soie.cjs) → dès le toucher de l'icône, le même fond que l'intro -->
   <link rel="apple-touch-startup-image" href="demarrage/1179x2556.jpg" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)">
   <link rel="apple-touch-startup-image" href="demarrage/1290x2796.jpg" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)">
@@ -23,7 +25,7 @@
   <link rel="apple-touch-startup-image" href="demarrage/750x1334.jpg" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)">
   <link rel="preload" as="image" href="/readlab/intro/fond.jpg">
 
-  <style>html,body{background:#05130d}#splash{z-index:1000;--centre:calc(160px + 50vh);position:fixed;inset:-160px 0;overflow:hidden}@supports (height:1lvh){#splash{--centre:calc(160px + 50lvh)}}#splash .sp-bg{background:#05130d;position:absolute;inset:0}@media (orientation:portrait){#splash .sp-bg{background:#05130d url(/readlab/intro/fond.jpg) 50% 160px/100% no-repeat}}#splash .sp-book{left:50%;top:var(--centre);perspective:560px;width:170px;height:161px;margin:-80.5px 0 0 -85px;position:absolute}#splash .sp-book img{opacity:0;backface-visibility:hidden;width:100%;height:100%;position:absolute;inset:0;transform:translateZ(0)}#splash .sp-mark{left:50%;top:var(--centre);width:96px;height:96px;margin:-48px 0 0 -48px;position:absolute}#splash .sp-logo{opacity:0;border-radius:21.5px;position:absolute;inset:0;overflow:hidden;box-shadow:0 16px 38px -14px #000000bf}#splash .sp-logo img{width:100%;height:100%;display:block}#splash .sp-outline{pointer-events:none;width:calc(100% + 18px);height:calc(100% + 18px);position:absolute;inset:-9px;overflow:visible}#splash .sp-outline rect{fill:none;stroke-width:1.4px;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100px}html.intro-cache .silk{visibility:hidden}html.intro .silk *{animation-play-state:paused!important}@media (prefers-reduced-motion:reduce){#splash .sp-book{display:none}#splash .sp-logo{opacity:1}}</style>
+  <style>html,body{background:#05130d}#splash{z-index:1000;--centre:calc(160px + 50vh);position:fixed;inset:-160px 0;overflow:hidden}@supports (height:1lvh){#splash{--centre:calc(160px + 50lvh)}}#splash .sp-bg{background:#05130d;position:absolute;inset:0}@media (orientation:portrait){#splash .sp-bg{background:#05130d url(/readlab/intro/fond.jpg) 50% 160px/100% no-repeat}}#splash .sp-book{left:50%;top:var(--centre);perspective:560px;width:170px;height:161px;margin:-80.5px 0 0 -85px;position:absolute}#splash .sp-book img{opacity:0;backface-visibility:hidden;width:100%;height:100%;position:absolute;inset:0;transform:translateZ(0)}#splash .sp-video{left:50%;top:var(--centre);pointer-events:none;width:300px;height:300px;margin:-150px 0 0 -150px;display:none;position:absolute}#splash .sp-mark{left:50%;top:var(--centre);width:96px;height:96px;margin:-48px 0 0 -48px;position:absolute}#splash .sp-logo{opacity:0;border-radius:21.5px;position:absolute;inset:0;overflow:hidden;box-shadow:0 16px 38px -14px #000000bf}#splash .sp-logo img{width:100%;height:100%;display:block}#splash .sp-outline{pointer-events:none;width:calc(100% + 18px);height:calc(100% + 18px);position:absolute;inset:-9px;overflow:visible}#splash .sp-outline rect{fill:none;stroke-width:1.4px;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100px}html.intro-cache .silk{visibility:hidden}html.intro .silk *{animation-play-state:paused!important}@media (prefers-reduced-motion:reduce){#splash .sp-book{display:none}#splash .sp-logo{opacity:1}}</style>
   <script type="module" crossorigin src="/readlab/assets/index-Dp61aqkp.js"></script>
   <link rel="modulepreload" crossorigin href="/readlab/assets/rolldown-runtime-BCiCTKAo.js">
   <link rel="modulepreload" crossorigin href="/readlab/assets/db-kw0CtvlL.js">
@@ -40,6 +42,7 @@
         <rect x="1" y="1" width="98" height="98" rx="24" pathLength="100" stroke="url(#spg)"/></svg>
       <div class="sp-logo"><img src="/readlab/splash-logo.png" alt=""></div>
     </div>
+    <video class="sp-video" autoplay muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"><source src="/readlab/intro/intro.mp4" type='video/mp4; codecs="hvc1"' media="(orientation: portrait) and (max-width: 600px)"></video>
     <div class="sp-book">
       <img src="/readlab/intro/livre-pg.webp" alt=""><img src="/readlab/intro/livre-pd1.webp" alt=""><img src="/readlab/intro/livre-pd2.webp" alt="">
       <img src="/readlab/intro/livre-rv.webp" alt=""><img src="/readlab/intro/livre-l.webp" alt=""><img src="/readlab/intro/livre.webp" alt="">
@@ -57,6 +60,10 @@
     var q = function (s) { return S.querySelector(s); }, BK = q('.sp-book'), MARK = q('.sp-mark'), LOGO = q('.sp-logo'), OUT = q('.sp-outline'), RECT = q('.sp-outline rect');
     var im = BK.querySelectorAll('img'), pg = im[0], pd1 = im[1], pd2 = im[2], rv = im[3], l = im[4], full = im[5];
     var toutes = [];
+    var VID = q('.sp-video');
+    // vidéo sur téléphone en portrait (sauf ?film et ?cssintro, qui pilotent l'animation dessinée image par image)
+    var parVideo = !calme && !film && !/[?&]cssintro\b/.test(location.search) && !!VID.canPlayType && VID.canPlayType('video/mp4; codecs="hvc1"') !== ''
+      && matchMedia('(orientation: portrait) and (max-width: 600px)').matches;
     var a = function (el, kf, at, dur, easing, fill) { var x = el.animate(kf, { delay: at, duration: dur, easing: easing || 'cubic-bezier(.2,.8,.2,1)', fill: fill || 'both' }); toutes.push(x); return x; };
     var spine = '52.9% 50%';
     function intro() {
@@ -104,7 +111,6 @@
       var dx = (t.left + t.width / 2) - (m.left + m.width / 2), dy = (t.top + t.height / 2) - (m.top + m.height / 2), k = t.width / m.width;
       // le logo de l'en-tête reste caché pendant le vol ; l'icône qui vole le remplace exactement à l'arrivée (pas de clignement)
       cible.style.opacity = '0';
-      LOGO.style.boxShadow = 'none';
       // les animations partent sur une image neuve : aucune n'est « mangée » par le travail de mise en page
       requestAnimationFrame(function () {
         var vol = MARK.animate([{ transform: 'none' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')' }], { duration: D, easing: 'cubic-bezier(.6,-0.12,.22,1)', fill: 'forwards' });
@@ -117,10 +123,45 @@
     for (var j = 0; j < imgs.length; j++) dec.push(imgs[j].decode ? imgs[j].decode().catch(function () {}) : Promise.resolve());
     var appDessinee = new Promise(function (r) { window.__readlabApp = r; });
     var attend = function (p, ms) { return Promise.race([p, new Promise(function (r) { setTimeout(r, ms); })]); };
-    var pret = Promise.all([attend(Promise.all(dec), 500), film ? 0 : attend(appDessinee, 1000)]).then(function () {
-      intro();
-      return Promise.all(toutes.map(function (x) { return x.finished.catch(function () {}); }));
-    });
+    var introDessinee = function () {
+      return Promise.all([attend(Promise.all(dec), 500), film ? 0 : attend(appDessinee, 1000)]).then(function () {
+        intro();
+        return Promise.all(toutes.map(function (x) { return x.finished.catch(function () {}); }));
+      });
+    };
+    // la vidéo démarre tout de suite (sans attendre l'app : elle ne peut pas la ralentir) ; à la fin, l'icône
+    // identique à sa dernière image prend sa place. Si iOS refuse la lecture (mode économie d'énergie…) ou
+    // si elle ne démarre pas en 0,9 s : l'animation dessinée prend le relais.
+    var introVideo = function () {
+      return new Promise(function (fini, rate) {
+        var parti = false;
+        VID.addEventListener('playing', function () { parti = true; }, { once: true });
+        VID.addEventListener('ended', function () {
+          LOGO.style.opacity = '1';
+          requestAnimationFrame(function () { requestAnimationFrame(function () { VID.style.display = 'none'; fini(); }); });
+        }, { once: true });
+        VID.addEventListener('error', rate, { once: true });
+        // la page lance la vidéo elle-même (attribut autoplay, muette) : c'est ce que WebKit accepte au chargement
+        VID.style.display = 'block';
+        if (!VID.paused && VID.currentTime > 0) parti = true;
+        // au tout premier lancement la vidéo se télécharge : on lui laisse jusqu'à 2,5 s tant qu'elle arrive ;
+        // le secours ne sert qu'en cas de vrai refus (mode économie d'énergie, erreur)
+        var limite = performance.now() + 2500;
+        (function guette() { if (parti) return; if (VID.error || performance.now() > limite || (VID.networkState === 3)) return rate(VID.error ? 'erreur vidéo' : 'pas démarrée en 2,5 s'); setTimeout(guette, 100); })();
+      }).catch(function (e) { window.__introSecours = String(e && (e.message || e.type) || e || 'délai'); VID.pause(); VID.style.display = 'none'; return introDessinee(); });
+    };
+    var pret = parVideo ? introVideo() : introDessinee();
+    // ?diag : affiche en bas de l'écran le mode d'intro joué (pour les essais sur simulateur ou iPhone)
+    if (/[?&]diag\b/.test(location.search)) {
+      var dg = document.createElement('div'); dg.style.cssText = 'position:fixed;left:8px;right:8px;bottom:40px;z-index:2000;font:13px -apple-system,sans-serif;color:#fff;background:rgba(0,0,0,.6);padding:6px 8px;border-radius:8px';
+      document.body.appendChild(dg); var t0 = performance.now(); var nav0 = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+      var debut = 'script à ' + Math.round(t0) + ' ms après le début de la page' + (nav0 ? ' (réponse ' + Math.round(nav0.responseEnd) + ' ms, ' + (nav0.transferSize === 0 ? 'réserve' : 'réseau') + ')' : '');
+      var mesures = [], mesure = function () { var r = S.getBoundingClientRect(), n = document.querySelector('.app-nav'), nr = n && n.getBoundingClientRect(); mesures.push(Math.round(performance.now() - t0) + 'ms h' + innerHeight + ' vv' + (window.visualViewport ? Math.round(visualViewport.height) : '-') + ' S' + Math.round(r.top) + '/' + Math.round(r.bottom) + (nr ? ' nav' + Math.round(nr.top) : '') + ' z' + (n ? getComputedStyle(n).zIndex : '')); };
+      [0, 150, 400, 800, 1500].forEach(function (d) { setTimeout(mesure, d); });
+      dg.style.whiteSpace = 'pre-wrap'; dg.style.bottom = 'auto'; dg.style.top = '120px';
+      var maj = function () { dg.textContent = debut + '\n' + mesures.join('\n') + '\n' + (parVideo ? 'vidéo' : 'animation') + (window.__introSecours ? ' → secours : ' + window.__introSecours : '') + ' · ' + Math.round(performance.now() - t0) + ' ms · ' + (VID.paused ? 'arrêt' : 'lecture ' + VID.currentTime.toFixed(2)); if (document.body.contains(S) || performance.now() - t0 < 8000) requestAnimationFrame(maj); };
+      maj();
+    }
     // la sortie attend la vraie fin de l'intro et que l'app soit affichée
     if (film) { window.__film = { toutes: toutes, sortie: sortie }; window.readlabSplashDone = function () { window.__film.appPrete = true; }; return; }
     window.readlabSplashDone = function () { appPrete = true; H.classList.remove('intro-cache'); window.__readlabApp(); pret.then(sortie); };
