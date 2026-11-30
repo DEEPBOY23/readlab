@@ -42,7 +42,7 @@
         <rect x="1" y="1" width="98" height="98" rx="24" pathLength="100" stroke="url(#spg)"/></svg>
       <div class="sp-logo"><img src="/readlab/splash-logo.png" alt=""></div>
     </div>
-    <video class="sp-video" autoplay muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"><source src="/readlab/intro/intro.mp4" type='video/mp4; codecs="hvc1"' media="(orientation: portrait) and (max-width: 600px)"></video>
+    <video class="sp-video" autoplay muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" data-src="/intro/intro.mp4"></video>
     <div class="sp-book">
       <img src="/readlab/intro/livre-pg.webp" alt=""><img src="/readlab/intro/livre-pd1.webp" alt=""><img src="/readlab/intro/livre-pd2.webp" alt="">
       <img src="/readlab/intro/livre-rv.webp" alt=""><img src="/readlab/intro/livre-l.webp" alt=""><img src="/readlab/intro/livre.webp" alt="">
@@ -141,9 +141,19 @@
           requestAnimationFrame(function () { requestAnimationFrame(function () { VID.style.display = 'none'; fini(); }); });
         }, { once: true });
         VID.addEventListener('error', rate, { once: true });
-        // la page lance la vidéo elle-même (attribut autoplay, muette) : c'est ce que WebKit accepte au chargement
+        // La vidéo ne reçoit son fichier qu'après le premier affichage de la page (2 images) : sinon la lecture automatique
+        // démarrait pendant que l'iPhone préparait l'écran, et le début (le R qui grandit) passait dans le vide.
+        // Elle commence aussi par 0,3 s transparentes (scripts/video-intro.mjs) : marge pour la préparation de la lecture.
         VID.style.display = 'block';
-        if (!VID.paused && VID.currentTime > 0) parti = true;
+        var lance = function () {
+          if (parti || !VID.paused) return;
+          var p = VID.play();
+          if (p && p.catch) p.catch(function () { if (!parti) setTimeout(lance, 120); });
+        };
+        requestAnimationFrame(function () { requestAnimationFrame(function () {
+          VID.src = new URL(VID.getAttribute('data-src').replace(/^\//, ''), q('.sp-logo img').src.replace(/[^/]*$/, '')).href;
+          lance();
+        }); });
         // au tout premier lancement la vidéo se télécharge : on lui laisse jusqu'à 2,5 s tant qu'elle arrive ;
         // le secours ne sert qu'en cas de vrai refus (mode économie d'énergie, erreur)
         var limite = performance.now() + 2500;
