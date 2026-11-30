@@ -23,7 +23,7 @@
   <link rel="apple-touch-startup-image" href="demarrage/750x1334.jpg" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)">
   <link rel="preload" as="image" href="/readlab/intro/fond.jpg">
 
-  <style>html,body{background:#05130d}#splash{z-index:1000;position:fixed;inset:0;overflow:hidden}#splash .sp-bg{background:#05130d;position:absolute;inset:0}@media (orientation:portrait){#splash .sp-bg{background:#05130d url(/readlab/intro/fond.jpg) 50%/cover no-repeat}}#splash .sp-book{perspective:560px;width:170px;height:161px;margin:-80.5px 0 0 -85px;position:absolute;top:50%;left:50%}#splash .sp-book img{opacity:0;backface-visibility:hidden;width:100%;height:100%;position:absolute;inset:0;transform:translateZ(0)}#splash .sp-mark{width:96px;height:96px;margin:-48px 0 0 -48px;position:absolute;top:50%;left:50%}#splash .sp-logo{opacity:0;border-radius:21.5px;position:absolute;inset:0;overflow:hidden;box-shadow:0 16px 38px -14px #000000bf}#splash .sp-logo img{width:100%;height:100%;display:block}#splash .sp-outline{pointer-events:none;width:calc(100% + 18px);height:calc(100% + 18px);position:absolute;inset:-9px;overflow:visible}#splash .sp-outline rect{fill:none;stroke-width:1.4px;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100px}html.intro .silk{visibility:hidden}html.intro .silk *{animation-play-state:paused!important}@media (prefers-reduced-motion:reduce){#splash .sp-book{display:none}#splash .sp-logo{opacity:1}}</style>
+  <style>html,body{background:#05130d}#splash{z-index:1000;position:fixed;inset:0;overflow:hidden}#splash .sp-bg{background:#05130d;position:absolute;inset:0}@media (orientation:portrait){#splash .sp-bg{background:#05130d url(/readlab/intro/fond.jpg) 50%/cover no-repeat}}#splash .sp-book{perspective:560px;width:170px;height:161px;margin:-80.5px 0 0 -85px;position:absolute;top:50%;left:50%}#splash .sp-book img{opacity:0;backface-visibility:hidden;width:100%;height:100%;position:absolute;inset:0;transform:translateZ(0)}#splash .sp-mark{width:96px;height:96px;margin:-48px 0 0 -48px;position:absolute;top:50%;left:50%}#splash .sp-logo{opacity:0;border-radius:21.5px;position:absolute;inset:0;overflow:hidden;box-shadow:0 16px 38px -14px #000000bf}#splash .sp-logo img{width:100%;height:100%;display:block}#splash .sp-outline{pointer-events:none;width:calc(100% + 18px);height:calc(100% + 18px);position:absolute;inset:-9px;overflow:visible}#splash .sp-outline rect{fill:none;stroke-width:1.4px;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100px}html.intro-cache .silk{visibility:hidden}html.intro .silk *{animation-play-state:paused!important}@media (prefers-reduced-motion:reduce){#splash .sp-book{display:none}#splash .sp-logo{opacity:1}}</style>
   <script type="module" crossorigin src="/readlab/assets/index-CJ2FNfbh.js"></script>
   <link rel="modulepreload" crossorigin href="/readlab/assets/rolldown-runtime-BCiCTKAo.js">
   <link rel="modulepreload" crossorigin href="/readlab/assets/db-kw0CtvlL.js">
@@ -50,7 +50,7 @@
      readlabSplashDone() une fois affichée : le logo part alors se ranger dans l'en-tête, après la fin de l'intro. Filet : 7 s. */
   (function () {
     var S = document.getElementById('splash'); if (!S) return;
-    var H = document.documentElement; H.classList.add('intro');
+    var H = document.documentElement; H.classList.add('intro', 'intro-cache');
     var calme = matchMedia('(prefers-reduced-motion: reduce)').matches, parti = false, appPrete = false;
     // ?film : mode d'enregistrement (scripts/filmer-intro.mjs) — l'intro est pilotée image par image, sans sortie automatique
     var film = /[?&]film\b/.test(location.search);
@@ -85,34 +85,44 @@
       a(LOGO, [{ opacity: 0, transform: 'scale(.82)' }, { opacity: 1, transform: 'none' }], 1740, 260);
       a(OUT, [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.12)' }], 1940, 260, 'ease-out');
     }
-    function fin() { S.remove(); }
+    var cible = null;
+    function fin() {
+      if (cible) cible.style.opacity = '';
+      S.remove();
+      // le fond animé reprend une fois l'intro partie (jamais pendant une animation)
+      setTimeout(function () { H.classList.remove('intro', 'intro-cache'); }, 250);
+    }
     function sortie() {
       if (parti) return; parti = true;
-      H.classList.remove('intro'); // le vrai fond soie reprend, caché sous l'image identique qui s'efface
-      var cible = null, cand = document.querySelectorAll('.brand-logo');
+      H.classList.remove('intro-cache');
+      var cand = document.querySelectorAll('.brand-logo');
       for (var i = 0; i < cand.length; i++) { var r = cand[i].getBoundingClientRect(); if (r.width > 0 && r.bottom > 0 && r.top < innerHeight) { cible = cand[i]; break; } }
       S.style.pointerEvents = 'none';
-      if (!cible || calme || !MARK.animate) { S.style.transition = 'opacity .45s ease'; S.style.opacity = '0'; setTimeout(fin, 500); return; }
+      if (!cible || calme || !MARK.animate) { cible = null; S.style.transition = 'opacity .45s ease'; S.style.opacity = '0'; setTimeout(fin, 500); return; }
       var m = MARK.getBoundingClientRect(), t = cible.getBoundingClientRect(), D = 680;
       var dx = (t.left + t.width / 2) - (m.left + m.width / 2), dy = (t.top + t.height / 2) - (m.top + m.height / 2), k = t.width / m.width;
-      var marque = cible.parentElement;
+      // le logo de l'en-tête reste caché pendant le vol ; l'icône qui vole le remplace exactement à l'arrivée (pas de clignement)
       cible.style.opacity = '0';
-      if (marque) marque.animate([{ opacity: 0 }, { opacity: 1 }], { delay: 300, duration: 380, easing: 'ease', fill: 'backwards' });
       LOGO.style.boxShadow = 'none';
-      MARK.animate([{ transform: 'none' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')' }], { duration: D, easing: 'cubic-bezier(.6,-0.12,.22,1)', fill: 'forwards' });
-      q('.sp-bg').animate([{ opacity: 1 }, { opacity: 0 }], { delay: 120, duration: 480, easing: 'ease', fill: 'forwards' });
-      if (!film) setTimeout(function () { cible.style.opacity = ''; fin(); }, D + 20);
+      // les animations partent sur une image neuve : aucune n'est « mangée » par le travail de mise en page
+      requestAnimationFrame(function () {
+        var vol = MARK.animate([{ transform: 'none' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')' }], { duration: D, easing: 'cubic-bezier(.6,-0.12,.22,1)', fill: 'forwards' });
+        q('.sp-bg').animate([{ opacity: 1 }, { opacity: 0 }], { delay: 120, duration: 480, easing: 'ease', fill: 'forwards' });
+        if (!film) vol.finished.then(fin, fin);
+      });
     }
     // on attend que les images soient décodées (au plus 0,5 s) : pas d'à-coup au premier mouvement
     var imgs = S.querySelectorAll('img'), dec = [];
     for (var j = 0; j < imgs.length; j++) dec.push(imgs[j].decode ? imgs[j].decode().catch(function () {}) : Promise.resolve());
-    var pret = Promise.race([Promise.all(dec), new Promise(function (r) { setTimeout(r, 500); })]).then(function () {
+    var appDessinee = new Promise(function (r) { window.__readlabApp = r; });
+    var attend = function (p, ms) { return Promise.race([p, new Promise(function (r) { setTimeout(r, ms); })]); };
+    var pret = Promise.all([attend(Promise.all(dec), 500), film ? 0 : attend(appDessinee, 1000)]).then(function () {
       intro();
       return Promise.all(toutes.map(function (x) { return x.finished.catch(function () {}); }));
     });
     // la sortie attend la vraie fin de l'intro et que l'app soit affichée
     if (film) { window.__film = { toutes: toutes, sortie: sortie }; window.readlabSplashDone = function () { window.__film.appPrete = true; }; return; }
-    window.readlabSplashDone = function () { appPrete = true; pret.then(sortie); };
+    window.readlabSplashDone = function () { appPrete = true; H.classList.remove('intro-cache'); window.__readlabApp(); pret.then(sortie); };
     setTimeout(sortie, 7000);
   })();
   </script>
