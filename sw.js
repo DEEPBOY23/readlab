@@ -1,5 +1,5 @@
 // Généré par scripts/sw-build.mjs
-const CACHE = 'readlab-3b98e070996e';
+const CACHE = 'readlab-b7ebf8a28002';
 // Moteur OCR (≈5 Mo) : mis en cache à la première utilisation seulement, conservé entre les versions.
 const OCR_CACHE = 'readlab-ocr-2';
 // Transcription vocale (≈100 Mo) : idem, téléchargée à la première note vocale seulement.
