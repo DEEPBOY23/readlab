@@ -1,10 +1,10 @@
 // Généré par scripts/sw-build.mjs
-const CACHE = 'readlab-1df6dd856485';
+const CACHE = 'readlab-01c37489c086';
 // Moteur OCR (≈5 Mo) : mis en cache à la première utilisation seulement, conservé entre les versions.
 const OCR_CACHE = 'readlab-ocr-2';
 // Transcription vocale (≈100 Mo) : idem, téléchargée à la première note vocale seulement.
 const ASR_CACHE = 'readlab-asr-1'; // à incrémenter à chaque changement de version du moteur
-const FILES = ["./","assets/Backup-DPw0zz9-.js","assets/Catchup-B-CLazxG.js","assets/Chapters-aaOw00Ny.js","assets/Devices-DPZMLsX1.js","assets/Feedback-Bb6KgqLY.js","assets/Fiche-BW5dWJLx.js","assets/MyFiches-C_NI0TCK.js","assets/asr.worker-D4nCqDIY.js","assets/db-kw0CtvlL.js","assets/dexie-react-hooks-CQpQOcgg.js","assets/esm-q73noGxA.js","assets/fiche-repo-BZqQDCAy.js","assets/index-Dp61aqkp.js","assets/index-Dt0UdL1w.css","assets/jsx-runtime-BB9-612F.js","assets/rolldown-runtime-BCiCTKAo.js","assets/src-BmUdCsRu.js","assets/ui-BVUEq7gM.js","icon-180-v2.png","icon-512-v2.png","index.html","intro/fond.jpg","intro/intro.mp4","intro/livre-l.webp","intro/livre-pd1.webp","intro/livre-pd2.webp","intro/livre-pg.webp","intro/livre-rv.webp","intro/livre.webp","logo-64.png","logo-96.png","manifest.webmanifest","splash-logo.png"];
+const FILES = ["./","assets/Backup-FsWq3nzl.js","assets/Catchup-D02x7tG0.js","assets/Chapters-tuVzWLKR.js","assets/Devices-0_8v9ODh.js","assets/Feedback-DuX_WBkw.js","assets/Fiche-Dzf3ubya.js","assets/MyFiches-Cd_bMB9B.js","assets/asr.worker-D4nCqDIY.js","assets/db-kw0CtvlL.js","assets/dexie-react-hooks-CQpQOcgg.js","assets/esm-q73noGxA.js","assets/fiche-repo-rFt1PYKl.js","assets/index-DFLAPcwG.css","assets/index-DPQzABip.js","assets/jsx-runtime-BB9-612F.js","assets/rolldown-runtime-BCiCTKAo.js","assets/src-BmUdCsRu.js","assets/ui-BVUEq7gM.js","icon-180-v2.png","icon-512-v2.png","index.html","intro/fond.jpg","intro/intro.mp4","intro/livre-l.webp","intro/livre-pd1.webp","intro/livre-pd2.webp","intro/livre-pg.webp","intro/livre-rv.webp","intro/livre.webp","logo-64.png","logo-96.png","manifest.webmanifest","splash-logo.png"];
 // Chaque version note sa date d'installation dans son cache (« __installe »).
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE)
   .then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))).then(() => c.put('__installe', new Response(String(Date.now())))))
